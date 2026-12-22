@@ -106,7 +106,7 @@ if [ -d "${HOME}/.rustup/toolchains" ]; then
 else
   echo "==> Installing Rust toolchain"
   # --no-modify-path: zshenv sets PATH, and a generated ~/.zshenv would block bin/install.
-  curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --no-modify-path
+  curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs | sh -s -- -y --no-modify-path --component rust-analyzer
 fi
 
 if [ ! -d "${HOME}/.oh-my-zsh" ]; then
