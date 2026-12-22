@@ -33,7 +33,7 @@
     prune = true
 
 [help]
-    autocorrect = 1
+    autocorrect = prompt
 
 [alias]
     cleanup = !git branch --merged | grep -Ev '^[*+]|^ *(main|master|dev|develop)$' | xargs git branch -d
