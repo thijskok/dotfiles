@@ -5,7 +5,7 @@ Personal dotfiles for macOS and Linux, managed by [Dotbot](https://github.com/an
 ## Commands
 
 - `bin/install` — Run Dotbot against `install.conf.yaml`. Idempotent; safe to re-run after editing configs or the manifest. Initializes submodules first.
-- `bin/first-setup` — Bootstrap a fresh machine: install packages (Homebrew on macOS, apt on Linux), install oh-my-zsh and zsh-autosuggestions, set zsh as the default shell, run `bin/install`, apply macOS defaults (macOS only).
+- `bin/first-setup` — Bootstrap a fresh machine: install packages (Homebrew on macOS, apt on Linux), install the Rust toolchain, install oh-my-zsh and zsh-autosuggestions, set zsh as the default shell, run `bin/install`, apply macOS defaults (macOS only).
 - `bin/update` — Pull the dotfiles repo, re-run `bin/install`, update packages (Homebrew or apt), run `bin/brewfile-sync` (macOS only), `npm update -g`, `composer global update`.
 - `bin/brewfile-sync` — Diff `brew leaves`, `brew list --cask`, and `mas list` against `config/homebrew/Brewfile` and append any missing entries as a dated block. Idempotent; resolves renamed/aliased formulae and casks to their current name first so renames don't show up as duplicates.
 - `bin/macos-defaults` — Apply macOS system defaults.

@@ -23,10 +23,11 @@ All operational scripts live under `bin/`.
 Bootstraps a fresh machine end-to-end:
 
 1. Installs packages: Homebrew + everything in `config/homebrew/Brewfile` on macOS, `apt` + everything in `config/apt/packages.txt` on Linux.
-2. Installs oh-my-zsh if it isn't already present.
-3. Sets zsh as the default login shell.
-4. Runs `bin/install` to symlink everything in this repo.
-5. Applies macOS system defaults via `bin/macos-defaults` (macOS only).
+2. Installs the stable Rust toolchain via the official rustup installer if no toolchain is present.
+3. Installs oh-my-zsh if it isn't already present.
+4. Sets zsh as the default login shell.
+5. Runs `bin/install` to symlink everything in this repo.
+6. Applies macOS system defaults via `bin/macos-defaults` (macOS only).
 
 ### `bin/install`
 
