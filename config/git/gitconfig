@@ -37,11 +37,12 @@
 
 [alias]
     cleanup = !git branch --merged | egrep -v \"(^\\*|master|main|dev)\" | xargs git branch -d
-	cm = !git checkout "$(git config init.defaultBranch)"
+	# Checks out main if it exists, otherwise master.
+	cm = !git -c checkout.defaultRemote=origin checkout \"$(git for-each-ref --count=1 --sort=refname:lstrip=-1 --format='%(refname:lstrip=-1)' refs/heads/main refs/heads/master refs/remotes/origin/main refs/remotes/origin/master)\"
 	nah = !git reset --hard && git clean -df
 	amend = commit --amend --no-edit
 	upstream = remote add upstream
-	updatefork = !git fetch upstream && git rebase upstream/master
+	updatefork = !git fetch upstream && git remote set-head upstream --auto && git rebase upstream/HEAD
     wip = !git add --all && git commit -m 'WIP'
 
 [filter "lfs"]
