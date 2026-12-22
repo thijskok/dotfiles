@@ -36,7 +36,7 @@
     autocorrect = prompt
 
 [alias]
-    cleanup = !git branch --merged | grep -Ev '^[*+]|^ *(main|master|dev|develop)$' | xargs git branch -d
+    cleanup = !git branch --merged | grep -Ev '^[*+]|^ *(main|master|dev|develop)$' | xargs -r git branch -d
 	# Checks out main if it exists, otherwise master.
 	cm = !git -c checkout.defaultRemote=origin checkout \"$(git for-each-ref --count=1 --sort=refname:lstrip=-1 --format='%(refname:lstrip=-1)' refs/heads/main refs/heads/master refs/remotes/origin/main refs/remotes/origin/master)\"
 	nah = !git reset --hard && git clean -df
