@@ -208,6 +208,8 @@ cask "github"
 cask "google-chrome"
 # Open-source video transcoder
 cask "handbrake-app"
+# Utility to hide menu bar items
+cask "hiddenbar"
 # Homebrew's official GUI
 cask "homebrew-app"
 # Blocks all Keyboard and TouchBar input
