@@ -60,7 +60,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus[1m]",
+  "model": "opus",
   "modelSettings": {
     "claude-fable-5-2": {
       "autoCompactWindow": 1000000
